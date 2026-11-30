@@ -2,6 +2,8 @@
 
 **Versão 1.4:** este pacote inclui o cadastro inicial das sete motos enviadas, por R$ 8.000 cada, e estoque individual por chassi. Leia [ATUALIZACAO_LOTES_CHASSIS.md](ATUALIZACAO_LOTES_CHASSIS.md) para conferir os dados pendentes e a importação antes do deploy.
 
+**Versão 1.7:** exclusão individual de motos dentro do lote, com confirmação e restauração. Leia [ATUALIZACAO_EXCLUIR_MOTO.md](ATUALIZACAO_EXCLUIR_MOTO.md). Preserve o mesmo armazenamento `/app/data` ao atualizar.
+
 ## Configuração rápida
 
 | Campo no Coolify | Valor |

@@ -13,3 +13,5 @@ export function ensureDemoBikeUnits(d:Data){
  for(const b of d.stockLotBalances){const count=availableBikes(d,b.modelId,b.lotId).length,m=d.models.find(m=>m.id===b.modelId);for(let i=count;i<b.quantity;i++)d.bikeUnits.push({id:crypto.randomUUID(),modelId:b.modelId,lotId:b.lotId,chassis:'',condition:'unknown',status:'available',price:m?.price||0,unitCost:b.unitCost,image:'',odometer:null,year:null,receivedDate:'',notes:'Saldo anterior sem identificação individual.',revision:0,createdAt:b.createdAt});}
  return d;
 }
+
+export const bikeStatusLabel=(u:BikeUnit)=>u.deletedAt?'Moto excluída':u.status==='available'?'Disponível':u.status==='sold'?'Vendida':u.excludedWithLot?'Lote excluído':'Saída';

@@ -1,8 +1,10 @@
-# GP Performance — edição Coolify 1.6.0
+# GP Performance — edição Coolify 1.7.0
 
 Sistema de vendas de motos elétricas com estoque, entradas/saídas, modelos com fotos, clientes, vendas com desconto e pagamento parcial, financeiro com gastos das motos e contas a pagar, recibos para imprimir/salvar em PDF, exportações e aniversários via Z-API.
 
 **Instalação:** leia [LEIA_PRIMEIRO_COOLIFY.md](LEIA_PRIMEIRO_COOLIFY.md).
+
+**Novidade 1.7:** [excluir e restaurar uma moto dentro do lote](ATUALIZACAO_EXCLUIR_MOTO.md).
 
 ## Stack
 

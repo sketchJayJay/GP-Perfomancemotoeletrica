@@ -1,3 +1,4 @@
+import {unitExclusionStatements} from './unit-exclusion-server.ts';
 import {lotExclusionStatements} from './lot-exclusion-server.ts';
 import {bikeStatements} from './bikes-server.ts';
 import {expenseStatements,insertExpenseStatements} from './expenses-server.ts';
@@ -25,7 +26,8 @@ export async function action(scope:string,name:string,input:unknown,requestId:st
  const update=(table:string,obj:Record<string,any>,key:string)=>{const keys=Object.keys(obj);batch.push(stmt(`UPDATE ${table} SET ${keys.map(k=>k+'=?').join(',')} WHERE id=? AND scope=?`,...Object.values(obj),key,scope));};
  const move=(o:any)=>insert('movements',{id:crypto.randomUUID(),scope,createdAt,date,...o});
  const entry=(o:any)=>insert('ledger',{id:crypto.randomUUID(),scope,createdAt,date,...o});
- if(['deleteLot','restoreLot'].includes(name)){batch.push(...await lotExclusionStatements(db,scope,name,p,createdAt,date));}
+ if(['deleteUnit','restoreUnit'].includes(name)){batch.push(...await unitExclusionStatements(db,scope,name,p,createdAt,date));}
+ else if(['deleteLot','restoreLot'].includes(name)){batch.push(...await lotExclusionStatements(db,scope,name,p,createdAt,date));}
  else if(['stockLot','stockUnit'].includes(name)){batch.push(...await bikeStatements(db,scope,name,p,id,createdAt,date));}
  else if(['expense','payExpense','cancelExpense'].includes(name)){batch.push(...await expenseStatements(db,scope,name,p,id,createdAt));}
  else if(['purchase','receivePurchase','cancelPurchase'].includes(name)){batch.push(...await purchaseStatements(db,scope,name,p,id,createdAt,date));}

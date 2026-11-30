@@ -29,6 +29,8 @@ const saleExpenseSchema=z.object({description:short.min(2,'Descreva a despesa'),
  if(p.paid>0&&!p.paymentDate)fail('Informe a data de pagamento da despesa');
 });
 export const schemas={
+ deleteUnit:z.object({id,revision:z.number().int().min(0)}),
+ restoreUnit:z.object({id,revision:z.number().int().min(0)}),
  deleteLot:z.object({id,revision:z.number().int().min(0)}),
  restoreLot:z.object({id,revision:z.number().int().min(0)}),
  stockLot:z.object({id:id.optional(),revision:z.number().int().min(0).optional(),code:lotCode.refine(s=>s.length>0,'Informe o número do lote'),supplier:short.default(''),carrier:short.default(''),receivedDate:optionalDate,notes:text}).refine(p=>!p.id||p.revision!==undefined,'Atualize o lote antes de editar'),

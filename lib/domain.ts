@@ -1,6 +1,7 @@
 import type {CostAccess} from './costs-domain.ts';
 import {expenseUnitIds} from './sale-profit.ts';
 import {saleExpenseFields} from './sale-expenses.ts';
+import {demoUnitExclusion} from './unit-exclusion-demo.ts';
 import {demoLotExclusion} from './lot-exclusion-demo.ts';
 import {demoBikeAction} from './bikes-demo.ts';
 import {syncDemoModel} from './bikes-domain.ts';
@@ -21,7 +22,7 @@ export type PurchaseItem={id:string;purchaseId:string;modelId:string;quantity:nu
 export type StockLot={deletedAt?:string;carrier?:string;revision?:number;id:string;code:string;purchaseId?:string|null;supplier:string;receivedDate:string;notes:string;createdAt:string};
 export type LotBalance={id:string;lotId:string;modelId:string;quantity:number;unitCost:number;revision:number;createdAt:string};
 export type SaleLot={id:string;saleId:string;lotId:string;modelId:string;quantity:number;unitCost:number;createdAt:string};
-export type BikeUnit={excludedWithLot?:number;id:string;modelId:string;lotId:string;chassis:string;condition:'new'|'used'|'unknown';status:'available'|'sold'|'out';price:number;unitCost:number|null;image:string;odometer:number|null;year:number|null;receivedDate:string;notes:string;sourceKey?:string|null;revision:number;createdAt:string};
+export type BikeUnit={deletedAt?:string;excludedWithLot?:number;id:string;modelId:string;lotId:string;chassis:string;condition:'new'|'used'|'unknown';status:'available'|'sold'|'out';price:number;unitCost:number|null;image:string;odometer:number|null;year:number|null;receivedDate:string;notes:string;sourceKey?:string|null;revision:number;createdAt:string};
 export type SaleUnit={id:string;saleId:string;unitId:string;modelId:string;lotId:string;chassis:string;condition:string;unitCost:number|null;createdAt:string};
 export type Data={costAccess?:CostAccess;bikeUnits:BikeUnit[];saleUnits:SaleUnit[];dataImports:{id:string;result:string;createdAt:string}[];expenses:Expense[];stockLots:StockLot[];stockLotBalances:LotBalance[];saleLots:SaleLot[];purchases:Purchase[];purchaseItems:PurchaseItem[];models:Model[];customers:Customer[];sales:Sale[];movements:Movement[];ledger:Entry[];settings:Settings;birthdayLogs:BirthdayLog[];providerReady:boolean};
 export const defaultSettings:Settings={storeName:'GP Performance',phone:'',document:'',address:'',monthlyGoal:10000000,birthdayEnabled:0,birthdayTemplate:'Olá, {nome}! 🎉 A equipe {loja} deseja um feliz aniversário! Que seu novo ciclo venha cheio de energia e bons caminhos. Conte com a gente! ⚡🏍️'};
@@ -43,6 +44,7 @@ export function demoData():Data {
 }
 export function demoAction(data:Data,action:string,p:any):Data {
  const d=seedDemoLots(structuredClone(data)),id=crypto.randomUUID(),createdAt=new Date().toISOString(),date=p.date||today();
+ if(['deleteUnit','restoreUnit'].includes(action))return demoUnitExclusion(d,action,p,createdAt,date);
  if(['deleteLot','restoreLot'].includes(action))return demoLotExclusion(d,action,p,createdAt,date);
  if(['stockLot','stockUnit'].includes(action))return demoBikeAction(d,action,p,id,createdAt,date);
  if(['expense','payExpense','cancelExpense'].includes(action))return demoExpenseAction(d,action,p,id,createdAt,date);
